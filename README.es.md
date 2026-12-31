@@ -103,6 +103,10 @@ Un rotulista pinta los letreros de taquerías, vulcanizadoras y mercados directo
 
 Esto es un homenaje, y no se copió el trabajo de ningún rotulista. Si tienes una pared, llama a uno.
 
+## De la misma calle
+
+[papel-picado](https://github.com/saadjaime23-droid/papel-picado), banderines que se mueven con el viento · [alebrijes](https://github.com/saadjaime23-droid/alebrijes), una criatura para cada nombre · [azulejos](https://github.com/saadjaime23-droid/azulejos), una pared de azulejo mexicano para cada nombre
+
 ## Ayuda
 
 Se aceptan dibujos y colores nuevos. [CONTRIBUTING.md](CONTRIBUTING.md) explica cómo hacer uno.

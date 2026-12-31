@@ -103,6 +103,10 @@ A *rotulista* paints the signs of taco stands, tire shops and markets straight o
 
 This is a tribute, and no sign painter's work was copied for it. If you have a wall, call one.
 
+## From the same street
+
+[papel-picado](https://github.com/saadjaime23-droid/papel-picado), paper banners that move with the wind · [alebrijes](https://github.com/saadjaime23-droid/alebrijes), a creature for each name · [azulejos](https://github.com/saadjaime23-droid/azulejos), a wall of Mexican tile for each name
+
 ## Help
 
 New drawings and colours are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to make one.
