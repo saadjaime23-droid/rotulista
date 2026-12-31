@@ -10,14 +10,14 @@
 
 | | | |
 | --- | --- | --- |
-| ![Taquería El Güero](docs/tacos.svg) | ![Bug repair, El Debugger](docs/debugger.svg) | ![Mezcal, One Last One](docs/mezcal.svg) |
-| ![Haircuts, Crazy Scissors](docs/scissors.svg) | ![Seafood, The Castaway](docs/castaway.svg) | ![Ice pops, Tía Lupe](docs/lupe.svg) |
+| ![Taquería El Güero](docs/tacos.svg) | ![Cíber El Módem](docs/es-modem.svg) | ![Mezcalería La Última](docs/es-ultima.svg) |
+| ![Estética Tijeras Locas](docs/es-tijeras.svg) | ![Mariscos El Náufrago](docs/es-naufrago.svg) | ![Paletería Tía Lupe](docs/es-lupe.svg) |
 
 ## Pon uno en tu README
 
 1. [Encárgalo en la página](https://saadjaime23-droid.github.io/rotulista/es/) y presiona **Guardar el rótulo**.
 2. Pon el archivo en tu repositorio.
-3. Agrega `[![mi-proyecto](sign.svg)](https://saadjaime23-droid.github.io/rotulista/)`. El enlace dice quién lo pintó. Quítalo si prefieres.
+3. Agrega `[![mi-proyecto](sign.svg)](https://saadjaime23-droid.github.io/rotulista/es/)`. El enlace dice quién lo pintó. Quítalo si prefieres.
 
 No hay ningún servidor detrás. El archivo no trae scripts ni carga tipografías, así que funciona donde funcione una imagen.
 

@@ -90,3 +90,9 @@ test('bending with a function that does nothing leaves the shape as it was', () 
   assert.deepEqual(bounds(bend(shape, (x, y) => [x, y])).map(Math.round), bounds(shape).map(Math.round));
   assert.match(write(shape), /^M0 0h100q50 50 0 100c-20 20-80 20-100 0v?/);
 });
+
+test('two signs on a page that differ only in their tail do not share a name', () => {
+  const name = (svg) => svg.match(/@keyframes (\w+)/)[1];
+  assert.notEqual(name(paint('Test', { bend: 'rise' })), name(paint('Test', { bend: 'rise', tail: false })));
+  assert.equal(name(paint('Test', { bend: 'rise' })), name(paint('Test', { bend: 'rise', tail: true })));
+});

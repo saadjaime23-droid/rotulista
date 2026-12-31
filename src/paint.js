@@ -208,7 +208,7 @@ export function paint(name, options = {}) {
   const picture = pick(PICTURES, options.picture);
   const extras = Object.fromEntries(['blend', 'shade', 'edge', 'shine'].map((k) => [k, options[k] !== false]));
   const seed = number(options.seed, 0), walled = options.wall !== false, brush = options.brush !== false;
-  const key = JSON.stringify([text, top, bottom, price, options.picture ?? '', style, options.letters ?? '', bend, W, H, animate, seconds, seed, walled, brush, extras]);
+  const key = JSON.stringify([text, top, bottom, price, options.picture ?? '', style, options.letters ?? '', bend, W, H, animate, seconds, seed, walled, brush, extras, ...((options.tail ?? true) ? [] : ['no tail'])]);
   const luck = dice(`${text}/${seed}`);
   const board = new Board(`r${hash(key)[0].toString(36)}`, animate);
 

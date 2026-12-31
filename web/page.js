@@ -36,7 +36,7 @@ export function page(lang) {
   const html = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const field = (key, max) => `<label class="line"><span>${t.order[key]}</span><input name="${key}" type="text" maxlength="${max}" value="${html(first[key])}" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>`;
   const choice = (key, list, legend) => `<fieldset class="${key}"><legend>${legend}</legend><div>${list.map(([value, label, look]) => `<label title="${label}"><input type="radio" name="${key}" value="${value}" aria-label="${label}"${first[key] === value ? ' checked' : ''}>${look}</label>`).join('')}</div></fieldset>`;
-  const readme = `[![${t.use.sample.name}](sign.svg)](${SITE})`;
+  const readme = `[![${t.use.sample.name}](sign.svg)](${here})`;
   const terminal = `npx github:saadjaime23-droid/rotulista "${t.use.sample.name}" \\\n  --top "${t.use.sample.top}" --bottom "${t.use.sample.bottom}" \\\n  --picture rocket --style mercado > sign.svg`;
   const code = `import { paint } from './rotulista.js';\n\nconst svg = paint('El Güero', {\n  top: 'Taquería',\n  price: '3 x|$50',\n  picture: 'taco',\n});`;
   return `<!doctype html>

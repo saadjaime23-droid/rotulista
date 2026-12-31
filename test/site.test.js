@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import * as everything from '../src/index.js';
 import { library, site } from '../scripts/build.js';
 import { recent } from '../scripts/indexnow.js';
 import { LETTERS, PICTURES, paint, styles } from '../src/index.js';
@@ -99,4 +100,9 @@ test('the package carries what it needs and nothing else', () => {
 test('only pages that changed lately are announced', () => {
   const day = (ago) => new Date(Date.now() - ago * 864e5).toISOString().slice(0, 10);
   assert.deepEqual(recent(`<loc>https://a/</loc><lastmod>${day(1)}</lastmod><loc>https://b/</loc><lastmod>${day(9)}</lastmod>`), ['https://a/']);
+});
+
+test('the type declarations name everything the library exports', () => {
+  const written = fs.readFileSync(new URL('../src/types.d.ts', import.meta.url), 'utf8');
+  for (const name of Object.keys(everything)) assert.match(written, new RegExp(`export (function|const|class) ${name}\\b`), `${name} has no type`);
 });
