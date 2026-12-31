@@ -163,14 +163,14 @@ function burst(board, text, x, y, r, { style, font, luck }) {
   });
 }
 
-/** The corner where the star covers the least of what is already there. */
+/** The corner where the star covers the least of what is already there. A letter costs more than a bit of the drawing. */
 function free(taken, { x0, y0, x1, y1, most, least }) {
   let best = { cost: Infinity };
   for (let r = most; r >= least - 0.01; r -= (most - least) / 4) {
     const w = r * 1.16, h = r * 1.08;
     for (let i = 0; i <= 16; i++) for (let j = 0; j <= 8; j++) {
       const x = x0 + w + (x1 - x0 - 2 * w) * i / 16, y = y0 + h + (y1 - y0 - 2 * h) * j / 8;
-      const covered = taken.reduce((sum, b) => sum + Math.max(0, Math.min(b[2], x + w) - Math.max(b[0], x - w)) * Math.max(0, Math.min(b[3], y + h) - Math.max(b[1], y - h)), 0);
+      const covered = taken.reduce((sum, [b, dear]) => sum + dear * Math.max(0, Math.min(b[2], x + w) - Math.max(b[0], x - w)) * Math.max(0, Math.min(b[3], y + h) - Math.max(b[1], y - h)), 0);
       // Near a corner, the right one if there is a choice, and as big as it can be.
       const cost = covered / (r * r) + 0.25 * (most - r) / (most - least) + 0.12 * (1 - Math.abs(i / 8 - 1)) + 0.05 * (1 - Math.abs(j / 4 - 1)) + (i < 8 ? 0.02 : 0);
       if (cost < best.cost) best = { x, y, r, cost };
@@ -225,7 +225,7 @@ export function paint(name, options = {}) {
   if (picture && !upright) {
     side = Math.min((y1 - y0) * 0.9, W * 0.3);
     const right = luck.chance(0.5), y = (y0 + y1) / 2 - side / 2;
-    taken.push([right ? x1 - side : x0, y, right ? x1 : x0 + side, y + side]);
+    taken.push([[right ? x1 - side : x0, y, right ? x1 : x0 + side, y + side], 1]);
     if (right) x1 -= side + pad * 0.7; else x0 += side + pad * 0.7;
   }
   const high = top ? Math.min(S * 0.16, (y1 - y0) * 0.25) : 0, under = top ? pad * 0.6 : 0;
@@ -238,22 +238,22 @@ export function paint(name, options = {}) {
     y1 = y0 + high + under + used * (tailed ? 1.2 : 1) + pad * 0.4;
     space = used;
     const left = H - band - pad - y1;
-    side = Math.min(W * 0.86, left);
-    taken.push([W / 2 - side / 2, y1 + (left - side) / 2, W / 2 + side / 2, y1 + (left + side) / 2]);
+    side = Math.min(W * (price ? 0.72 : 0.86), left);
+    taken.push([[W / 2 - side / 2, y1 + (left - side) / 2, W / 2 + side / 2, y1 + (left + side) / 2], 1]);
   }
   const gap = lines.length > 1 ? space * (bend === 'rise' ? -0.05 : 0.05) : 0, each = (space - gap * (lines.length - 1)) / (lines.length || 1);
   const flat = lines.length > 1 && !['rise', 'straight'].includes(bend) ? 'straight' : bend;
-  const names = lines.map((t, i) => line(t, { x: x0, y: y0 + high + under + i * (each + gap), width: x1 - x0 - S * 0.03, height: each, font, bend: flat, shaky: luck, stretch: 1.22, tall: 1.45 })).filter(Boolean);
+  const names = lines.map((t, i) => line(t, { x: x0, y: y0 + high + under + i * (each + gap), width: x1 - x0 - S * 0.03, height: each, font, bend: flat, shaky: luck, stretch: 1.34, tall: 1.45 })).filter(Boolean);
   const spare = names.length === 1 ? (space - names[0].height) / 2 : 0;
   if (top) {
     const set = small(board, top, { x: x0, y: y0 + spare * 0.55, width: x1 - x0 - (price ? S * 0.41 : 0), height: high + spare * 0.35 }, { color: style.top, font: writing, luck, edge: walled ? null : edge(style.top) });
-    if (set) taken.push(bounds(set.shape));
+    if (set) taken.push([bounds(set.shape), 4]);
   }
   for (const set of names) {
     big(board, set, { style, luck, extras });
-    taken.push(...set.letters.map((l) => bounds(l.shape)));
+    taken.push(...set.letters.map((l) => [bounds(l.shape), 4]));
   }
-  if (side) draw(board, picture, taken[0][0], taken[0][1], side);
+  if (side) draw(board, picture, taken[0][0][0], taken[0][0][1], side);
   if (tailed && names.length) tail(board, names.at(-1), { style, luck });
   if (price) {
     const spot = free(taken, { x0: pad * 0.7, y0: pad * 0.7, x1: W - pad * 0.7, y1: H - band - pad * 0.4, most: S * 0.17, least: S * 0.11 });
