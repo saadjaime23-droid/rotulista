@@ -1,0 +1,7 @@
+{
+  // npx wrangler deploy --config worker/wrangler.jsonc
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "rotulista",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01"
+}

@@ -50,6 +50,16 @@ const svg = paint('El Güero', {
 
 Es una función que devuelve texto, y corre en el navegador, en Node, Deno, Bun o un worker. Sin dependencias. Toma [`dist/rotulista.js`](dist/rotulista.js), 176 KB comprimido: casi todo son los contornos de seis tipografías. Si solo necesitas unos cuantos rótulos, guarda los SVG y no metas la librería en tu página.
 
+### Desde una dirección
+
+Si prefieres pegar una dirección en vez de guardar un archivo, [`worker/`](worker/index.js) es un servidor chiquito para Cloudflare Workers. Pintar un rótulo por primera vez toma algunas decenas de milisegundos de procesador, que pueden ser más de lo que el plan gratis le da a cada visita. Después ya sale de la memoria.
+
+```sh
+npx wrangler deploy --config worker/wrangler.jsonc
+```
+
+Entonces `![](https://rotulista.tu-nombre.workers.dev/El%20Güero.svg?top=Taquería&picture=taco)` es un rótulo. Acepta las mismas opciones.
+
 ### Opciones
 
 | Opción | Si no dices nada | Qué hace |

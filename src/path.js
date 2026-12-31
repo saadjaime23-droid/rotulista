@@ -153,8 +153,16 @@ export function sweep(shape, dx, dy) {
   return out;
 }
 
+const written = new WeakMap();
+
 /** Writes numbers as short as they can be: one decimal, relative to the last point. */
 export function write(shape, closed = true) {
+  if (!closed) return text(shape, false);
+  if (!written.has(shape)) written.set(shape, text(shape, true));
+  return written.get(shape);
+}
+
+function text(shape, closed) {
   let d = '', x = 0, y = 0;
   const round = (v) => Math.round(v * 10) / 10;
   const short = (v) => String(round(v)).replace(/^(-?)0\./, '$1.');

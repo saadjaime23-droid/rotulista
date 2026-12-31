@@ -50,6 +50,16 @@ const svg = paint('El Güero', {
 
 It is one function that returns a string, and it runs in the browser, in Node, Deno, Bun or a worker. No dependencies. Take [`dist/rotulista.js`](dist/rotulista.js), 176 KB compressed: nearly all of it is the outlines of six typefaces. If you only need a few signs, save the SVG files and leave the library out of your site.
 
+### From an address
+
+If you would rather paste an address than save a file, [`worker/`](worker/index.js) is a small server for Cloudflare Workers. Painting a sign for the first time takes some tens of milliseconds of processor, which can be more than the free plan gives to a request. After that it comes from the cache.
+
+```sh
+npx wrangler deploy --config worker/wrangler.jsonc
+```
+
+Then `![](https://rotulista.your-name.workers.dev/El%20Güero.svg?top=Taquería&picture=taco)` is a sign. It takes the same options.
+
 ### Options
 
 | Option | By default | What it does |
