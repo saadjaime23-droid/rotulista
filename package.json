@@ -1,0 +1,52 @@
+{
+  "name": "rotulista",
+  "version": "1.0.0",
+  "description": "A Mexican sign painter for your README, your website or your taco stand: any text as a hand-painted sign, in an SVG that paints itself.",
+  "type": "module",
+  "main": "dist/rotulista.js",
+  "types": "src/types.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/types.d.ts",
+      "default": "./dist/rotulista.js"
+    }
+  },
+  "bin": {
+    "rotulista": "bin/rotulista.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "docs": "node scripts/docs.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saadjaime23-droid/rotulista.git"
+  },
+  "homepage": "https://saadjaime23-droid.github.io/rotulista/",
+  "keywords": [
+    "svg",
+    "sign",
+    "sign-painting",
+    "lettering",
+    "readme",
+    "readme-banner",
+    "animated-svg",
+    "banner-generator",
+    "hand-painted",
+    "typography",
+    "generative-art",
+    "mexico",
+    "rotulo"
+  ],
+  "author": "Jaime Saad",
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

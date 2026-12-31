@@ -1,0 +1,9 @@
+name: Suggest a drawing or a style
+description: Something a sign needs and is not here
+body:
+  - type: textarea
+    attributes:
+      label: What would you add?
+      description: If you can draw it, CONTRIBUTING.md explains how.
+    validations:
+      required: true

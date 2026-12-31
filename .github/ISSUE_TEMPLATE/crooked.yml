@@ -1,0 +1,12 @@
+name: This sign came out wrong
+description: Letters on top of each other, something cut off, a strange shade
+body:
+  - type: input
+    attributes:
+      label: The link to the sign
+      description: Press "Copy the link" on the page, or paste your command.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What looks wrong?
