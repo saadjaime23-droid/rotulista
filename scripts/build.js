@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Makes dist/rotulista.js, the one file people use, and the website in site/.
 import fs from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { build } from 'esbuild';
 import { drawing } from '../src/index.js';
@@ -12,7 +12,7 @@ const root = new URL('../', import.meta.url);
 const file = (path) => new URL(path, root);
 const { version } = JSON.parse(fs.readFileSync(file('package.json'), 'utf8'));
 const settings = { bundle: true, minify: true, format: 'esm', target: 'es2022', write: false, legalComments: 'none' };
-const bundle = async (entry, more) => (await build({ ...settings, entryPoints: [file(entry).pathname], ...more })).outputFiles[0].text;
+const bundle = async (entry, more) => (await build({ ...settings, entryPoints: [fileURLToPath(file(entry))], ...more })).outputFiles[0].text;
 
 export const library = () => bundle('src/index.js', { banner: { js: `/*! rotulista ${version} | MIT | https://github.com/saadjaime23-droid/rotulista */` } });
 
